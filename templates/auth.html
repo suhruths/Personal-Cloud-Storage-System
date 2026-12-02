@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}{{ 'Create account' if mode == 'register' else 'Sign in' }} · CloudVault{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-brand"><span class="brand-mark">◈</span> cloud<span class="brand-light">vault</span></div>
+<div class="auth-card"><div class="auth-icon">◈</div><div class="eyebrow">YOUR SPACE, EVERYWHERE</div>
+<h1>{{ 'Create your account' if mode == 'register' else 'Welcome back' }}</h1><p class="muted">{{ 'A calm, secure home for all your files.' if mode == 'register' else 'Sign in to pick up where you left off.' }}</p>
+<form method="post" class="auth-form">
+{% if mode == 'register' %}<label>Username<input name="username" autocomplete="username" minlength="3" maxlength="40" placeholder="e.g. alexm" required></label>{% endif %}
+<label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" minlength="8" placeholder="{{ 'At least 8 characters' if mode == 'register' else 'Your password' }}" required></label>
+<button class="button primary full">{{ 'Create account' if mode == 'register' else 'Sign in' }} <span>→</span></button></form>
+<div class="auth-switch">{{ 'Already have an account?' if mode == 'register' else 'New to CloudVault?' }} <a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ 'Sign in' if mode == 'register' else 'Create an account' }}</a></div>
+</div><div class="auth-foot">Private by default <span>·</span> Built for your files</div></section>
+{% endblock %}

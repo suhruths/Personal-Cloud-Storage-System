@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb"><title>{% block title %}CloudVault{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if g.user %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">◈</span><span>cloud<span class="brand-light">vault</span></span></a>
+  <div class="nav-caption">WORKSPACE</div>
+  <a class="nav-link active" href="{{ url_for('dashboard') }}"><span>▦</span> My files</a>
+  <a class="nav-link" href="{{ url_for('dashboard') }}#shared"><span>♧</span> Shared with me</a>
+  <div class="sidebar-spacer"></div>
+  <div class="storage-card"><div class="storage-heading"><span>Storage</span><span>⌁</span></div>
+    <div class="storage-track"><i style="width: {{ [((used / quota * 100)|round(1)), 100]|min }}%"></i></div>
+    <div class="storage-caption"><b>{{ (used / 1048576)|round(1) }} MB</b> of {{ (quota / 1048576)|round|int }} MB used</div>
+    <div class="storage-plan"><span class="plan-dot"></span> Free plan</div>
+  </div>
+  <div class="profile"><div class="avatar">{{ g.user.username[:1]|upper }}</div><div class="profile-info"><b>{{ g.user.username }}</b><small>{{ g.user.email }}</small></div><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ session.csrf }}"><button class="icon-button" title="Sign out">↗</button></form></div>
+</aside>
+{% endif %}
+<main class="main {% if not g.user %}auth-main{% endif %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="toasts">{% for category,message in messages %}<div class="toast {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
